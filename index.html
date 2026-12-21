@@ -402,7 +402,7 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
       <label>Votre nom<input id="f-name" name="name" required autocomplete="name"></label>
       <label>Envoyer au
         <select id="f-to" name="to">
-          <option value="212668895258">06 68 89 52 58</option><option value="212610932476">06 10 93 24 76</option>
+          <option value="" selected disabled>Sélectionner</option><option value="212668895258">WhatsApp 1</option><option value="212610932476">WhatsApp 2</option>
         </select>
       </label>
       <fieldset class="full pick"><legend>Vos produits <small>choisissez le nombre de pièces</small></legend>
@@ -445,7 +445,8 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
     <h2>Passez nous voir</h2>
     <div>
       <h3>Horaires</h3>
-      <p class="big">Tous les jours<br><b>jusqu'à 21h30</b></p>
+      <p class="big">Samedi au jeudi<br><b>jusqu'à 21h30</b></p>
+      <p class="rating">Fermé le vendredi</p>
       <p class="rating"><b>4,8 ★</b> sur Google, 26 avis</p>
     </div>
     <div>
@@ -568,8 +569,12 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   form.addEventListener('submit', e => {
     e.preventDefault();
     const v = id => document.getElementById(id).value.trim();
-    if (!v('f-name') || !v('f-date') || !v('f-time')) {
-      done.textContent = 'Merci de remplir votre nom, la date et l\'heure.';
+    if (!v('f-name') || !v('f-to') || !v('f-date') || !v('f-time')) {
+      done.textContent = 'Merci de remplir votre nom, le numéro WhatsApp, la date et l\'heure.';
+      done.classList.add('on'); return;
+    }
+    if (new Date(v('f-date')+'T12:00').getDay() === 5) {
+      done.textContent = 'Nous sommes fermés le vendredi. Merci de choisir un autre jour.';
       done.classList.add('on'); return;
     }
     if (!cart.size && !v('f-msg')) {
