@@ -151,7 +151,8 @@ header .btn{min-height:44px;padding:0 18px}
 .order li svg{width:24px;height:24px;flex:none;color:var(--accent);margin-top:2px}
 form{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
-label.full{grid-column:1/-1}
+label.full,form .full{grid-column:1/-1}
+.ftotal:empty{display:none}
 input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
 textarea{min-height:96px;resize:vertical}
 form .btn{grid-column:1/-1;justify-content:center;background:var(--deep);color:var(--wheat);border:0}
@@ -160,6 +161,52 @@ form .btn:hover{background:#2a2720}
 #done.on{display:block}
 #done a{font-weight:600;color:var(--accent)}
 @media(max-width:760px){.order .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+
+/* picker + cart */
+fieldset.pick{border:0;padding:0;margin:0;grid-column:1/-1}
+.pick legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}
+.pick legend small,.opt{color:var(--soft);font-weight:400;font-size:13.5px}
+#pick{display:grid;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.prow:first-child{border-top:0}
+.prow.on{background:light-dark(#fff7df,#2a2516)}
+.pn{display:flex;flex-direction:column;line-height:1.25}
+.pn b{font-weight:500}.pn small{color:var(--soft);font-size:13px}
+.qtys{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--bg)}
+.step .sl{font-size:12.5px;padding:0 6px 0 8px;color:var(--soft)}
+.step button{width:34px;height:34px;min-height:0;border-radius:50%;border:0;background:var(--deep);color:var(--wheat);font:600 18px Jost,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.step button.m{background:transparent;color:var(--ink)}
+.step input{width:44px;min-height:0;height:34px;padding:0;border:0;text-align:center;background:transparent;font-weight:600;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.ftotal{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;border-top:1.5px dashed var(--line);padding-top:12px}
+.ftotal b{font:600 24px Fraunces,serif}
+.ftotal small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.card .add{display:flex;gap:8px;margin-top:12px}
+.card .add button{flex:1;min-height:40px;border-radius:999px;border:1.5px solid var(--deep);background:transparent;color:var(--ink);font:500 14px Jost,sans-serif;cursor:pointer}
+.card .add button:hover{background:var(--deep);color:var(--wheat)}
+:root[data-theme=dark] .card .add button{border-color:var(--wheat)}
+.cart{position:fixed;right:max(16px,3vw);bottom:max(16px,3vw);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.cart[hidden]{display:none}
+.cart-pill{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;border:2px solid var(--wheat);background:var(--deep);color:#f5ead9;font:500 16px Jost,sans-serif;cursor:pointer;box-shadow:0 14px 34px -12px #000a}
+.cart-pill svg{width:24px;height:24px;color:var(--wheat)}
+#cart-count{background:var(--wheat);color:var(--deep);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-weight:600;font-size:14px;padding:0 6px}
+.cart-tot{font:600 18px Fraunces,serif;color:var(--wheat)}
+.cart.bump .cart-pill{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.08)}}
+.cart-panel{width:min(360px,calc(100vw - 32px));max-height:min(70vh,520px);overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--wheat);border-radius:20px;padding:16px;box-shadow:0 24px 50px -20px #000a}
+.cart-top{display:flex;justify-content:space-between;align-items:center;font:600 19px Fraunces,serif}
+.cart-x{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+#cart-list{list-style:none;padding:0;margin:8px 0;display:grid}
+#cart-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+#cart-list li span:first-child{flex:1}
+#cart-list li em{font-style:normal;color:var(--soft);font-size:13px}
+.cart-sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed var(--line);padding-top:10px;font-weight:500}
+.cart-sum b{font:600 22px Fraunces,serif}
+.cart-sum small{display:block;color:var(--soft);font-weight:400;font-size:12.5px}
+.cart-go{width:100%;justify-content:center;margin-top:12px;background:var(--wheat);color:var(--deep)}
+@media(prefers-reduced-motion:reduce){.cart.bump .cart-pill{animation:none}}
 
 /* visit */
 .visit{background:var(--wheat);color:var(--deep)}
@@ -359,19 +406,31 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
           <option value="212668895258">06 68 89 52 58</option><option value="212610932476">06 10 93 24 76</option>
         </select>
       </label>
-      <label class="full">Type de commande
-        <select id="f-type" name="type">
-          <option>Msemen / mlawi</option><option>Harcha</option><option>Baghrir / rziza</option><option>Khobz / batbout</option><option>Commande mixte</option>
-        </select>
-      </label>
+      <fieldset class="full pick"><legend>Vos produits <small>choisissez le nombre de pièces</small></legend>
+        <div id="pick"></div>
+      </fieldset>
       <label>Date<input id="f-date" name="date" type="date" required></label>
       <label>Heure<input id="f-time" name="time" type="time" required></label>
-      <label class="full">Votre commande<textarea id="f-msg" name="msg" placeholder="Ex. : 20 msemen, 10 harcha fromage, 15 baghrir…"></textarea></label>
+      <label class="full">Commande personnalisée <small class="opt">(facultatif)</small><textarea id="f-msg" name="msg" placeholder="Une demande spéciale ? Ex. : msemen au miel, harcha bien dorée, emballage pour une fête…"></textarea></label>
+      <div class="full ftotal" id="ftotal" aria-live="polite"></div>
       <button class="btn" type="submit">Préparer ma commande</button>
       <div id="done" role="status"></div>
     </form>
   </div>
 </section>
+
+<aside class="cart" id="cart" hidden aria-label="Votre panier">
+  <div class="cart-panel" id="cart-panel" hidden>
+    <div class="cart-top"><b>Votre panier</b><button type="button" class="cart-x" id="cart-close" aria-label="Fermer le panier">×</button></div>
+    <ul id="cart-list"></ul>
+    <div class="cart-sum" id="cart-sum"></div>
+    <a class="btn cart-go" href="#commander" id="cart-go">Finaliser ma commande →</a>
+  </div>
+  <button type="button" class="cart-pill" id="cart-pill" aria-expanded="false" aria-controls="cart-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span id="cart-count">0</span><span class="cart-tot" id="cart-tot">0 DH</span>
+  </button>
+</aside>
 
 <section class="reviews band" id="avis" aria-label="Avis clients">
   <div class="wrap rv-head">
@@ -433,17 +492,17 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   };
 
   const items = [
-    {c:'pains',a:'khobz',n:'Khobz zraa',ar:'خبز الزرع',d:'Le pain rond de tous les jours, au blé.',p:'3 DH'},
-    {c:'pains',a:'chiir',n:'Khobz chiir',ar:'خبز الشعير',d:'Pain à l\'orge, rustique et parfumé.',p:'4 DH'},
-    {c:'pains',a:'batbout',n:'Batbout zraa',ar:'البطبوط الزرع',d:'Petit pain moelleux cuit à la poêle, parfait à garnir.',p:'1,5 DH'},
-    {c:'pains',a:'batboutS',n:'Batbout spécial',ar:'البطبوط سبيسيال',d:'Notre batbout de la maison.',p:'1,5 DH'},
-    {c:'feuilletes',a:'msemen',n:'Msemen',ar:'مسمن',d:'Crêpe carrée feuilletée, nature ou au miel.',p:'2,5 DH'},
-    {c:'feuilletes',a:'mlawi',n:'Mlawi',ar:'مَلوِيّ',d:'Galette roulée en spirale, croustillante et fondante.',p:'3 DH'},
-    {c:'feuilletes',a:'rziza',n:'Rziza',ar:'رزيزة',d:'Pâte filée enroulée, à déguster avec miel et beurre.',p:'3 DH'},
-    {c:'feuilletes',a:'baghrir',n:'Baghrir',ar:'بغرير',d:'La crêpe aux mille trous, pour le thé et le ftour.',p:'10 DH'},
-    {c:'harcha',a:'harcha',n:'Harcha',ar:'حرشة',d:'Galette de semoule dorée, sablée et fondante.',p:'2,5 DH'},
-    {c:'harcha',a:'harchaO',n:'Harcha aux olives',ar:'حرشة زيتون',d:'La harcha avec des olives noires.',p:'3 DH'},
-    {c:'harcha',a:'harchaF',n:'Harcha au fromage',ar:'حرشة جبن',d:'La harcha garnie de fromage fondant.',p:'4 DH'}
+    {c:'pains',a:'khobz',pr:3,sz:1,n:'Khobz zraa',ar:'خبز الزرع',d:'Le pain rond de tous les jours, au blé.',p:'3 DH'},
+    {c:'pains',a:'chiir',pr:4,sz:1,n:'Khobz chiir',ar:'خبز الشعير',d:'Pain à l\'orge, rustique et parfumé.',p:'4 DH'},
+    {c:'pains',a:'batbout',pr:1.5,n:'Batbout zraa',ar:'البطبوط الزرع',d:'Petit pain moelleux cuit à la poêle, parfait à garnir.',p:'1,5 DH'},
+    {c:'pains',a:'batboutS',pr:1.5,n:'Batbout spécial',ar:'البطبوط سبيسيال',d:'Notre batbout de la maison.',p:'1,5 DH'},
+    {c:'feuilletes',a:'msemen',pr:2.5,sz:1,n:'Msemen',ar:'مسمن',d:'Crêpe carrée feuilletée, nature ou au miel.',p:'2,5 DH'},
+    {c:'feuilletes',a:'mlawi',pr:3,sz:1,n:'Mlawi',ar:'مَلوِيّ',d:'Galette roulée en spirale, croustillante et fondante.',p:'3 DH'},
+    {c:'feuilletes',a:'rziza',pr:3,n:'Rziza',ar:'رزيزة',d:'Pâte filée enroulée, à déguster avec miel et beurre.',p:'3 DH'},
+    {c:'feuilletes',a:'baghrir',pr:10,n:'Baghrir',ar:'بغرير',d:'La crêpe aux mille trous, pour le thé et le ftour.',p:'10 DH'},
+    {c:'harcha',a:'harcha',pr:2.5,n:'Harcha',ar:'حرشة',d:'Galette de semoule dorée, sablée et fondante.',p:'2,5 DH'},
+    {c:'harcha',a:'harchaO',pr:3,n:'Harcha aux olives',ar:'حرشة زيتون',d:'La harcha avec des olives noires.',p:'3 DH'},
+    {c:'harcha',a:'harchaF',pr:4,n:'Harcha au fromage',ar:'حرشة جبن',d:'La harcha garnie de fromage fondant.',p:'4 DH'}
   ];
   const cats = [['tout','Tout'],['pains','Pains & batbout'],['feuilletes','Msemen, mlawi & crêpes'],['harcha','Harcha']];
 
@@ -454,7 +513,8 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
       <article class="card">
         <div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true">${art[x.a]}</svg></div>
         <div class="txt"><h3>${x.n}</h3><p>${x.d}</p>
-          <div class="row"><span class="price">${x.p}</span><span class="tag ar" lang="ar">${x.ar}</span></div></div>
+          <div class="row"><span class="price">${x.p}</span><span class="tag ar" lang="ar">${x.ar}</span></div>
+          <div class="add">${x.sz?`<button type="button" data-add="${x.a}|petite">+ Petite</button><button type="button" data-add="${x.a}|grande">+ Grande</button>`:`<button type="button" data-add="${x.a}|">+ Ajouter</button>`}</div></div>
       </article>`).join('');
   };
   tabs?.addEventListener('click', e => {
@@ -469,6 +529,42 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   const pad = n => String(n).padStart(2,'0'), d0 = new Date();
   document.getElementById('f-date').min = `${d0.getFullYear()}-${pad(d0.getMonth()+1)}-${pad(d0.getDate())}`;
 
+  /* ---- panier ---- */
+  const GRANDE = {khobz:null, chiir:null, msemen:null, mlawi:null}; // prix grande taille : à compléter
+  const byA = Object.fromEntries(items.map(x=>[x.a,x]));
+  const cart = new Map();
+  const fmt = n => (Math.round(n*100)/100).toString().replace('.',',') + ' DH';
+  const priceOf = (a,sz) => sz==='grande' ? GRANDE[a] : byA[a].pr;
+  const label = (a,sz) => byA[a].n + (sz ? (sz==='grande' ? ' (grande)' : ' (petite)') : '');
+  const pick = document.getElementById('pick');
+  const stepper = (k,lab) => `<div class="step" data-k="${k}">${lab?`<span class="sl">${lab}</span>`:''}<button type="button" class="m" aria-label="Moins">−</button><input type="number" inputmode="numeric" min="0" value="0" aria-label="Nombre de pièces"><button type="button" class="p" aria-label="Plus">+</button></div>`;
+  pick.innerHTML = items.map(x=>`<div class="prow" data-a="${x.a}"><div class="pn"><b>${x.n}</b><small>${x.sz?`Petite ${x.p}${GRANDE[x.a]?` · Grande ${fmt(GRANDE[x.a])}`:' · Grande : prix à confirmer'}`:x.p}</small></div><div class="qtys">${x.sz?stepper(x.a+'|petite','Petite')+stepper(x.a+'|grande','Grande'):stepper(x.a+'|','')}</div></div>`).join('');
+  const totals = () => { let n=0,t=0,unk=0; cart.forEach((q,k)=>{const [a,sz]=k.split('|');n+=q;const p=priceOf(a,sz);if(p==null)unk+=q;else t+=p*q;}); return {n,t,unk}; };
+  const cartEl=document.getElementById('cart'), panel=document.getElementById('cart-panel'), pill=document.getElementById('cart-pill');
+  const render = (bump) => {
+    pick.querySelectorAll('.step').forEach(st=>{const q=cart.get(st.dataset.k)||0; const i=st.querySelector('input'); if(document.activeElement!==i) i.value=q;});
+    pick.querySelectorAll('.prow').forEach(r=>r.classList.toggle('on',[...cart.keys()].some(k=>k.startsWith(r.dataset.a+'|'))));
+    const {n,t,unk}=totals();
+    const note = unk ? `<small>+ ${unk} grande${unk>1?'s':''} taille${unk>1?'s':''} : prix à confirmer</small>` : '';
+    document.getElementById('ftotal').innerHTML = n ? `<span>Total (${n} pièce${n>1?'s':''})${note}</span><b>${fmt(t)}</b>` : '';
+    cartEl.hidden = !n; if(!n){panel.hidden=true;pill.setAttribute('aria-expanded','false');}
+    document.getElementById('cart-count').textContent=n;
+    document.getElementById('cart-tot').textContent=fmt(t)+(unk?' +':'');
+    document.getElementById('cart-list').innerHTML=[...cart].map(([k,q])=>{const [a,sz]=k.split('|');const p=priceOf(a,sz);return `<li><span>${q} × ${label(a,sz)}<br><em>${p==null?'prix à confirmer':fmt(p*q)}</em></span><span class="step" data-k="${k}"><button type="button" class="m" aria-label="Moins">−</button><button type="button" class="p" aria-label="Plus">+</button></span></li>`}).join('');
+    document.getElementById('cart-sum').innerHTML=`<span>Total${note}</span><b>${fmt(t)}</b>`;
+    if(bump){cartEl.classList.remove('bump');void cartEl.offsetWidth;cartEl.classList.add('bump');}
+  };
+  const setQ = (k,q,b) => { q=Math.max(0,Math.min(999,Math.floor(+q||0))); if(q) cart.set(k,q); else cart.delete(k); render(b); };
+  const onStep = e => { const b=e.target.closest('button'); const st=e.target.closest('.step'); if(!b||!st) return; const k=st.dataset.k; setQ(k,(cart.get(k)||0)+(b.classList.contains('p')?1:-1),b.classList.contains('p')); };
+  pick.addEventListener('click',onStep);
+  document.getElementById('cart-list').addEventListener('click',onStep);
+  pick.addEventListener('input',e=>{const st=e.target.closest('.step'); if(st) setQ(st.dataset.k,e.target.value);});
+  pick.addEventListener('focusout',()=>render());
+  grid.addEventListener('click',e=>{const b=e.target.closest('[data-add]'); if(!b) return; const k=b.dataset.add; setQ(k,(cart.get(k)||0)+1,true);});
+  pill.addEventListener('click',()=>{panel.hidden=!panel.hidden;pill.setAttribute('aria-expanded',String(!panel.hidden));});
+  document.getElementById('cart-close').addEventListener('click',()=>{panel.hidden=true;pill.setAttribute('aria-expanded','false');});
+  document.getElementById('cart-go').addEventListener('click',()=>{panel.hidden=true;pill.setAttribute('aria-expanded','false');});
+
   const form = document.getElementById('form'), done = document.getElementById('done');
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -477,9 +573,17 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
       done.textContent = 'Merci de remplir votre nom, la date et l\'heure.';
       done.classList.add('on'); return;
     }
+    if (!cart.size && !v('f-msg')) {
+      done.textContent = 'Choisissez au moins un produit, ou écrivez votre commande personnalisée.';
+      done.classList.add('on'); return;
+    }
     const [y,m,d] = v('f-date').split('-');
-    const cmd = [v('f-type'), v('f-msg')].filter(Boolean).join(' – ');
-    const msg = `Nom : ${v('f-name')}\nCommande : ${cmd}\nDate : ${d}/${m}/${y} à ${v('f-time')}`;
+    const lines = [...cart].map(([k,q])=>{const [a,sz]=k.split('|');const p=priceOf(a,sz);return `- ${q} × ${label(a,sz)}${p==null?'':' = '+fmt(p*q)}`;});
+    const {t,unk}=totals();
+    let msg = `Nom : ${v('f-name')}\n`;
+    if (lines.length) msg += `Commande :\n${lines.join('\n')}\nTotal : ${fmt(t)}${unk?' (+ grandes tailles à confirmer)':''}\n`;
+    if (v('f-msg')) msg += `Commande personnalisée : ${v('f-msg')}\n`;
+    msg += `Date : ${d}/${m}/${y} à ${v('f-time')}`;
     const url = `https://wa.me/${v('f-to')}?text=${encodeURIComponent(msg)}`;
     try { window.open(url, '_blank', 'noopener'); } catch (_) {}
     done.innerHTML = '';
