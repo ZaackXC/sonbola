@@ -410,7 +410,7 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
         <div id="pick"></div>
       </fieldset>
       <label>Date<input id="f-date" name="date" type="date" required></label>
-      <label>Heure<input id="f-time" name="time" type="time" required></label>
+      <label>Heure<select id="f-time" name="time" required><option value="">--:--</option><option value="06:00">06:00</option><option value="06:15">06:15</option><option value="06:30">06:30</option><option value="06:45">06:45</option><option value="07:00">07:00</option><option value="07:15">07:15</option><option value="07:30">07:30</option><option value="07:45">07:45</option><option value="08:00">08:00</option><option value="08:15">08:15</option><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option><option value="21:15">21:15</option><option value="21:30">21:30</option></select></label>
       <label class="full">Commande personnalisée <small class="opt">(facultatif)</small><textarea id="f-msg" name="msg" placeholder="Une demande spéciale ? Ex. : msemen au miel, harcha bien dorée, emballage pour une fête…"></textarea></label>
       <div class="full ftotal" id="ftotal" aria-live="polite"></div>
       <button class="btn" type="submit">Préparer ma commande</button>
@@ -492,15 +492,15 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   };
 
   const items = [
-    {c:'pains',a:'khobz',pr:3,sz:1,n:'Khobz zraa',ar:'خبز الزرع',d:'Le pain rond de tous les jours, au blé.',p:'3 DH'},
-    {c:'pains',a:'chiir',pr:4,sz:1,n:'Khobz chiir',ar:'خبز الشعير',d:'Pain à l\'orge, rustique et parfumé.',p:'4 DH'},
+    {c:'pains',a:'khobz',pr:2,sz:1,n:'Khobz zraa',ar:'خبز الزرع',d:'Le pain rond de tous les jours, au blé.',p:'Petite 2 DH · Grande 3 DH'},
+    {c:'pains',a:'chiir',pr:2.5,sz:1,n:'Khobz chiir',ar:'خبز الشعير',d:'Pain à l\'orge, rustique et parfumé.',p:'Petite 2,5 DH · Grande 4 DH'},
     {c:'pains',a:'batbout',pr:1.5,n:'Batbout zraa',ar:'البطبوط الزرع',d:'Petit pain moelleux cuit à la poêle, parfait à garnir.',p:'1,5 DH'},
     {c:'pains',a:'batboutS',pr:1.5,n:'Batbout spécial',ar:'البطبوط سبيسيال',d:'Notre batbout de la maison.',p:'1,5 DH'},
-    {c:'feuilletes',a:'msemen',pr:2.5,sz:1,n:'Msemen',ar:'مسمن',d:'Crêpe carrée feuilletée, nature ou au miel.',p:'2,5 DH'},
-    {c:'feuilletes',a:'mlawi',pr:3,sz:1,n:'Mlawi',ar:'مَلوِيّ',d:'Galette roulée en spirale, croustillante et fondante.',p:'3 DH'},
+    {c:'feuilletes',a:'msemen',pr:2,sz:1,n:'Msemen',ar:'مسمن',d:'Crêpe carrée feuilletée, nature ou au miel.',p:'Petite 2 DH · Grande 2,5 DH'},
+    {c:'feuilletes',a:'mlawi',pr:2.5,sz:1,n:'Mlawi',ar:'مَلوِيّ',d:'Galette roulée en spirale, croustillante et fondante.',p:'Petite 2,5 DH · Grande 3 DH'},
     {c:'feuilletes',a:'rziza',pr:3,n:'Rziza',ar:'رزيزة',d:'Pâte filée enroulée, à déguster avec miel et beurre.',p:'3 DH'},
-    {c:'feuilletes',a:'baghrir',pr:10,n:'Baghrir',ar:'بغرير',d:'La crêpe aux mille trous, pour le thé et le ftour.',p:'10 DH'},
-    {c:'harcha',a:'harcha',pr:2.5,n:'Harcha',ar:'حرشة',d:'Galette de semoule dorée, sablée et fondante.',p:'2,5 DH'},
+    {c:'feuilletes',a:'baghrir',pr:10,n:'Baghrir (10 pièces)',ar:'بغرير',d:'La crêpe aux mille trous, pour le thé et le ftour.',p:'10 DH les 10'},
+    {c:'harcha',a:'harcha',pr:2.5,n:'Harcha normale',ar:'حرشة',d:'Galette de semoule dorée, sablée et fondante.',p:'2,5 DH'},
     {c:'harcha',a:'harchaO',pr:3,n:'Harcha aux olives',ar:'حرشة زيتون',d:'La harcha avec des olives noires.',p:'3 DH'},
     {c:'harcha',a:'harchaF',pr:4,n:'Harcha au fromage',ar:'حرشة جبن',d:'La harcha garnie de fromage fondant.',p:'4 DH'}
   ];
@@ -530,7 +530,7 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   document.getElementById('f-date').min = `${d0.getFullYear()}-${pad(d0.getMonth()+1)}-${pad(d0.getDate())}`;
 
   /* ---- panier ---- */
-  const GRANDE = {khobz:null, chiir:null, msemen:null, mlawi:null}; // prix grande taille : à compléter
+  const GRANDE = {khobz:3, chiir:4, msemen:2.5, mlawi:3};
   const byA = Object.fromEntries(items.map(x=>[x.a,x]));
   const cart = new Map();
   const fmt = n => (Math.round(n*100)/100).toString().replace('.',',') + ' DH';
@@ -538,7 +538,7 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   const label = (a,sz) => byA[a].n + (sz ? (sz==='grande' ? ' (grande)' : ' (petite)') : '');
   const pick = document.getElementById('pick');
   const stepper = (k,lab) => `<div class="step" data-k="${k}">${lab?`<span class="sl">${lab}</span>`:''}<button type="button" class="m" aria-label="Moins">−</button><input type="number" inputmode="numeric" min="0" value="0" aria-label="Nombre de pièces"><button type="button" class="p" aria-label="Plus">+</button></div>`;
-  pick.innerHTML = items.map(x=>`<div class="prow" data-a="${x.a}"><div class="pn"><b>${x.n}</b><small>${x.sz?`Petite ${x.p}${GRANDE[x.a]?` · Grande ${fmt(GRANDE[x.a])}`:' · Grande : prix à confirmer'}`:x.p}</small></div><div class="qtys">${x.sz?stepper(x.a+'|petite','Petite')+stepper(x.a+'|grande','Grande'):stepper(x.a+'|','')}</div></div>`).join('');
+  pick.innerHTML = items.map(x=>`<div class="prow" data-a="${x.a}"><div class="pn"><b>${x.n}</b><small>${x.p}</small></div><div class="qtys">${x.sz?stepper(x.a+'|petite','Petite')+stepper(x.a+'|grande','Grande'):stepper(x.a+'|','')}</div></div>`).join('');
   const totals = () => { let n=0,t=0,unk=0; cart.forEach((q,k)=>{const [a,sz]=k.split('|');n+=q;const p=priceOf(a,sz);if(p==null)unk+=q;else t+=p*q;}); return {n,t,unk}; };
   const cartEl=document.getElementById('cart'), panel=document.getElementById('cart-panel'), pill=document.getElementById('cart-pill');
   const render = (bump) => {
