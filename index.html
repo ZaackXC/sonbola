@@ -538,7 +538,7 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   const label = (a,sz) => byA[a].n + (sz ? (sz==='grande' ? ' (grande)' : ' (petite)') : '');
   const pick = document.getElementById('pick');
   const stepper = (k,lab) => `<div class="step" data-k="${k}">${lab?`<span class="sl">${lab}</span>`:''}<button type="button" class="m" aria-label="Moins">−</button><input type="number" inputmode="numeric" min="0" value="0" aria-label="Nombre de pièces"><button type="button" class="p" aria-label="Plus">+</button></div>`;
-  pick.innerHTML = items.map(x=>`<div class="prow" data-a="${x.a}"><div class="pn"><b>${x.n}</b><small>${x.p}</small></div><div class="qtys">${x.sz?stepper(x.a+'|petite','Petite')+stepper(x.a+'|grande','Grande'):stepper(x.a+'|','')}</div></div>`).join('');
+  pick.innerHTML = [...items.filter(x=>x.sz),...items.filter(x=>!x.sz)].map(x=>`<div class="prow" data-a="${x.a}"><div class="pn"><b>${x.n}</b><small>${x.p}</small></div><div class="qtys">${x.sz?stepper(x.a+'|petite','Petite')+stepper(x.a+'|grande','Grande'):stepper(x.a+'|','')}</div></div>`).join('');
   const totals = () => { let n=0,t=0,unk=0; cart.forEach((q,k)=>{const [a,sz]=k.split('|');n+=q;const p=priceOf(a,sz);if(p==null)unk+=q;else t+=p*q;}); return {n,t,unk}; };
   const cartEl=document.getElementById('cart'), panel=document.getElementById('cart-panel'), pill=document.getElementById('cart-pill');
   const render = (bump) => {
