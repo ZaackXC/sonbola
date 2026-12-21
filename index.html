@@ -511,7 +511,7 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
 
   const tabs = document.getElementById('tabs'), grid = document.getElementById('grid');
   if(tabs) tabs.innerHTML = cats.map(([k,l],i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}">${l}</button>`).join('');
-  const PH = new Set(['khobz','chiir','msemen','mlawi','harcha']);
+  const PH = new Set(['khobz','chiir','msemen','mlawi','harcha','rziza','harchaO']);
   const draw = k => {
     grid.innerHTML = items.filter(x=>k==='tout'||x.c===k).map(x=>`
       <article class="card">
