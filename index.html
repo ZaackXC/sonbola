@@ -9,7 +9,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="claude:search" content="A bakery website for Sonbola Bakery in Rabat, with an illustrated hero of bread and wheat, a menu of traditional Moroccan breads like khobz, batbout, msemen, mlawi, harcha and baghrir with prices, the bakery's story, a picture of the shop menu, a WhatsApp order form with date and time, address and two phone numbers. Black and golden yellow from the bakery logo, with French copy and the Arabic name سنبلة. Similar to an artisan boulangerie or café landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Yellowtail&family=Jost:wght@400;500;600&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Yellowtail&family=Jost:wght@400;500;600&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+(()=>{let l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('lang')}catch(_){}
+l=l||(/^ar/i.test(navigator.language||'')?'ar':'fr');if(l==='ar'){const h=document.documentElement;h.lang='ar';h.dir='rtl'}})()
+</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff8e8,#161512);
@@ -46,7 +50,7 @@ p{margin:0}
 /* header */
 header{position:sticky;top:0;z-index:20;background:var(--deep);color:#f5ead9;padding-inline:max(5vw,16px);border-bottom:1px solid #ffffff14}
 header .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
 .logo img{height:46px;width:auto}
 .logo b{font:400 32px/1 Yellowtail,cursive;color:var(--wheat)}
 .logo span{font-size:20px;color:#d9cfb8}
@@ -201,7 +205,7 @@ fieldset.pick{border:0;padding:0;margin:0;grid-column:1/-1}
 .card .add button{flex:1;min-height:40px;border-radius:999px;border:1.5px solid var(--deep);background:transparent;color:var(--ink);font:500 14px Jost,sans-serif;cursor:pointer}
 .card .add button:hover{background:var(--deep);color:var(--wheat)}
 :root[data-theme=dark] .card .add button{border-color:var(--wheat)}
-.cart{position:fixed;right:max(16px,3vw);bottom:max(16px,3vw);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.cart{position:fixed;inset-inline-end:max(16px,3vw);bottom:max(16px,3vw);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .cart[hidden]{display:none}
 .cart-pill{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;border:2px solid var(--wheat);background:var(--deep);color:#f5ead9;font:500 16px Jost,sans-serif;cursor:pointer;box-shadow:0 14px 34px -12px #000a}
 .cart-pill svg{width:24px;height:24px;color:var(--wheat)}
@@ -240,6 +244,32 @@ footer .logo img.wm{height:auto;width:min(300px,70vw)}
 footer nav{display:flex}
 footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;font-size:13px}
 @media(max-width:860px){footer nav{display:flex;flex-wrap:wrap;gap:14px}}
+
+/* language + social */
+.lang{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #f5ead980;background:transparent;color:#f5ead9;font:600 15px Cairo,Jost,sans-serif;cursor:pointer;white-space:nowrap}
+.lang:hover{border-color:var(--wheat);color:var(--wheat2)}
+.tel,.num{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.tel{display:inline-block}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--wheat);color:var(--wheat);text-decoration:none;font-weight:500}
+.soc a:hover{background:var(--wheat);color:var(--deep)}
+.soc a[hidden]{display:none}
+.soc svg{width:22px;height:22px;flex:none}
+@media(max-width:560px){header .wrap{gap:10px}header .logo{gap:7px}header .logo span{display:none}header .logo img{height:38px}header .logo b{font-size:27px}header .btn{padding:0 14px;font-size:15px}.lang{padding:0 11px;font-size:14px}}
+html[lang=ar] :is(body,h1,h2,h3,b,em,i,button,input,select,textarea,label,small,.btn,.price,.tel,.cart-tot,.cart-top,.big b){font-family:Cairo,Jost,sans-serif;font-style:normal}
+html[lang=ar] :is(h1,h2){line-height:1.35}
+html[lang=ar] h3{line-height:1.4}
+html[lang=ar] .hero h1{font-size:clamp(36px,5.4vw,66px);font-weight:700}
+html[lang=ar] .hero h1 i{font:700 1em/1.35 Cairo,sans-serif}
+html[lang=ar] h2 em{font:700 1em Cairo,sans-serif!important}
+html[lang=ar] .logo b{font-family:Yellowtail,cursive}
+html[lang=ar] :is(.st-track,.rv-track){direction:ltr}
+html[lang=ar] .rv{direction:rtl}
+html[lang=ar] .rv blockquote{direction:ltr;text-align:left}
+html[lang=ar] .rv figcaption small{padding-left:0;padding-right:46px}
+html[lang=ar] .strip b{display:none}
+html[lang=ar] .strip small{font-size:21px;color:var(--ink)}
+html[lang=ar] .card .tag{display:none}
 </style>
 </head>
 <body>
@@ -270,6 +300,7 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
     <nav aria-label="Menu principal">
       <a href="#menu">Nos produits</a><a href="#histoire">Notre histoire</a><a href="#avis">Avis</a><a href="#carte">Menu</a>
     </nav>
+    <button type="button" class="lang" id="lang" lang="ar">العربية</button>
     <a class="btn gold" href="#commander">Commander</a>
   </div>
 </header>
@@ -411,7 +442,7 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
       <label>Votre nom<input id="f-name" name="name" required autocomplete="name"></label>
       <label>Envoyer au
         <select id="f-to" name="to">
-          <option value="" selected disabled>Sélectionner</option><option value="212668895258">+212 668 89 52 58</option><option value="212610932476">+212 610 93 24 76</option>
+          <option value="" selected disabled>Sélectionner</option><option value="212668895258">⁦+212 668 89 52 58⁩</option><option value="212610932476">⁦+212 610 93 24 76⁩</option>
         </select>
       </label>
       <fieldset class="full pick"><legend>Vos produits <small>choisissez le nombre de pièces</small></legend>
@@ -467,8 +498,8 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
       <h3>Contact</h3>
       <p>Téléphone et WhatsApp :<br><a class="tel" href="tel:+212668895258">06 68 89 52 58</a></p>
       <p>Téléphone :<br><a class="tel" href="tel:+212610932476">06 10 93 24 76</a></p>
-      <a class="btn" href="https://wa.me/212668895258" target="_blank" rel="noopener">WhatsApp 06 68 89 52 58 →</a>
-      <a class="btn" href="https://wa.me/212610932476" target="_blank" rel="noopener">WhatsApp 06 10 93 24 76 →</a>
+      <a class="btn" href="https://wa.me/212668895258" target="_blank" rel="noopener">WhatsApp <span class="num">06 68 89 52 58</span></a>
+      <a class="btn" href="https://wa.me/212610932476" target="_blank" rel="noopener">WhatsApp <span class="num">06 10 93 24 76</span></a>
     </div>
   </div>
 </section>
@@ -478,7 +509,8 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   <div class="wrap">
     <a class="logo" href="#top"><img class="wm" src="img/wordmark.webp" alt="Sonbola, boulangerie et pâtisserie" width="600" height="189"></a>
     <nav aria-label="Pied de page"><a href="#menu">Produits</a><a href="#histoire">Histoire</a><a href="#commander">Commander</a><a href="#visite">Horaires</a></nav>
-    <small>© <span id="yr"></span> Sonbola Bakery · NR 896, Rabat · 06 68 89 52 58 · 06 10 93 24 76</small>
+    <div class="soc"><a href="https://www.instagram.com/sonbola_bakery/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a id="tiktok" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 3v12.5a4 4 0 1 1-4-4M13 3c.4 3 2.6 5 5.8 5.2"/></svg>TikTok</a></div>
+    <small>© <span id="yr"></span> Sonbola Bakery · NR 896, Rabat · <span class="num">06 68 89 52 58</span> · <span class="num">06 10 93 24 76</span></small>
   </div>
 </footer>
 
@@ -500,6 +532,114 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
     harchaF:harcha(`<g fill="#fffaf0">${[[80,76],[108,70],[128,84],[94,96],[116,98],[66,90]].map(([x,y])=>`<rect x="${x-6}" y="${y-4}" width="12" height="8" rx="2" transform="rotate(-10 ${x} ${y})"/>`).join('')}</g>`)
   };
 
+  /* ---- langue ---- */
+  const AR = {
+ "Nos produits": "المنتوجات ديالنا",
+ "Notre histoire": "القصة ديالنا",
+ "Avis": "الآراء",
+ "Menu": "المونيو",
+ "Commander": "كوموندي",
+ "Le bon pain,": "الخبز الزوين،",
+ "comme à la maison.": "بحال ديال الدار.",
+ "Le pain traditionnel marocain, à Rabat. Khobz, batbout, msemen, mlawi, harcha et baghrir, préparés chaque jour sur place. Qualité, fraîcheur et authenticité.": "الخبز المغربي التقليدي فالرباط. خبز، بطبوط، مسمن، ملوي، حرشة وبغرير، كنوجدوهم كل نهار فالمحل. الجودة والطراوة والأصالة.",
+ "Voir nos produits →": "شوف المنتوجات ←",
+ "Commander sur WhatsApp": "كوموندي فواتساب",
+ "Depuis 2015": "من 2015",
+ "à Rabat": "فالرباط",
+ "avis Google": "آراء Google",
+ "Notre carte": "المنتوجات والأثمنة",
+ "Fait": "كيتوجد",
+ "chaque jour": "كل نهار",
+ "Prix à l'unité, en dirhams.": "الأثمنة للحبة الوحدة، بالدرهم.",
+ "La carte de la boutique": "المونيو ديال المحل",
+ "Notre menu": "المونيو ديالنا",
+ "en image": "فصورة",
+ "C'est la carte affichée chez Sonbola. Touchez l'image pour l'ouvrir en grand, ou montrez-la au comptoir.": "هادا هو المونيو اللي معلق عند سنبلة. ضغط على الصورة باش تكبرها، ولا وريها لينا فالمحل.",
+ "Voir la carte en grand →": "كبر المونيو ←",
+ "D'une petite idée… à Sonbola.": "من فكرة صغيرة… حتى لسنبلة.",
+ "Tout a commencé par une idée de famille : un chauffeur de taxi à Rabat, sa mère et sa femme, et un petit projet de pain et de msemen. Un petit local, peu de clients, mais beaucoup de cœur.": "كلشي بدا بفكرة ديال العائلة: شيفور ديال الطاكسي فالرباط، مو ومراتو، ومشروع صغير ديال الخبز والمسمن. محل صغير، كليان قلال، ولكن خدمة من القلب.",
+ "Avec les années, les clients sont venus de plus en plus nombreux, et une promesse n'a jamais changé :": "مع السنين، الكليان كترو، وواحد الوعد عمرو ما تبدل:",
+ "toujours la meilleure qualité": "ديما أحسن جودة",
+ ". Aujourd'hui, ce projet s'appelle": ". اليوم، هاد المشروع سميتو",
+ "Pétrir": "العجين",
+ "farine, semoule, eau et sel": "طحين، سميدة، ما وملحة",
+ "Façonner": "التقريص",
+ "à la main, comme à la maison": "باليد، بحال فالدار",
+ "Cuire": "الطياب",
+ "chaque jour, sur place": "كل نهار، فالمحل",
+ "Une fête, un ftour, un grand petit-déjeuner ?": "عندك حفلة، فطور ولا ضياف؟",
+ "Dites-nous ce qu'il vous faut et pour quand. Votre commande part directement sur notre WhatsApp, et on vous confirme très vite.": "قول لينا شنو بغيتي وإمتى. الكوموند كتوصلنا نيشان فواتساب، وكنأكدوها ليك دغيا.",
+ "Msemen, mlawi et harcha en quantité": "مسمن، ملوي وحرشة بالكمية",
+ "Baghrir et rziza pour le ftour du Ramadan": "بغرير ورزيزة لفطور رمضان",
+ "Khobz et batbout pour vos fêtes et réceptions": "خبز وبطبوط للحفلات والمناسبات",
+ "Votre nom": "السمية ديالك",
+ "Envoyer au": "صيفط لهاد الرقم",
+ "Sélectionner": "اختار",
+ "Vos produits": "المنتوجات",
+ "choisissez le nombre de pièces": "اختار شحال من حبة",
+ "Date": "النهار",
+ "Heure": "الساعة",
+ "Commande personnalisée": "طلب خاص",
+ "(facultatif)": "(اختياري)",
+ "Une demande spéciale ? Ex. : msemen au miel, harcha bien dorée, emballage pour une fête…": "عندك شي طلب خاص؟ مثلا: مسمن بالعسل، حرشة محمرة مزيان، تغليف ديال حفلة…",
+ "Préparer ma commande": "وجد الكوموند",
+ "Votre panier": "السلة ديالك",
+ "Fermer le panier": "سد السلة",
+ "Finaliser ma commande →": "كمل الكوموند ←",
+ "Avis clients": "آراء الكليان",
+ "Ce que disent nos clients": "شنو كيقولو الكليان ديالنا",
+ "sur Google": "فـ Google",
+ "Avis Google": "رأي من Google",
+ "Passez nous voir": "مرحبا بكم عندنا",
+ "Horaires": "أوقات العمل",
+ "Samedi au jeudi": "من السبت للخميس",
+ "jusqu'à 21h30": "حتى لـ 21:30",
+ "Fermé le vendredi": "الجمعة سادين",
+ "sur Google, 26 avis": "26 رأي فـ Google",
+ "Adresse": "العنوان",
+ "Itinéraire Google Maps →": "الطريق فـ Google Maps ←",
+ "Contact": "اتصل بينا",
+ "Téléphone et WhatsApp :": "الهاتف وواتساب:",
+ "Téléphone :": "الهاتف:",
+ "WhatsApp": "واتساب",
+ "Produits": "المنتوجات",
+ "Histoire": "القصة",
+ "Petite": "صغيرة",
+ "Grande": "كبيرة",
+ "+ Petite": "+ صغيرة",
+ "+ Grande": "+ كبيرة",
+ "+ Ajouter": "+ زيد",
+ "Moins": "نقص",
+ "Plus": "زيد",
+ "Nombre de pièces": "شحال من حبة",
+ "Total": "المجموع",
+ "Merci de remplir votre nom, le numéro WhatsApp, la date et l'heure.": "عفاك عمر السمية، رقم الواتساب، النهار والساعة.",
+ "Nous sommes fermés le vendredi. Merci de choisir un autre jour.": "الجمعة كنكونو سادين. عفاك اختار نهار آخر.",
+ "Choisissez au moins un produit, ou écrivez votre commande personnalisée.": "اختار على الأقل منتوج واحد، ولا كتب الطلب الخاص ديالك.",
+ "Votre commande est prête. Si WhatsApp ne s'ouvre pas, touchez ici :": "الكوموند ديالك واجدة. إلا ما تحلش واتساب، ضغط هنا:",
+ "Envoyer sur WhatsApp →": "صيفط فواتساب ←",
+ "Nom": "السمية",
+ "Commande": "الكوموند",
+ "à": "مع"
+};
+  let lang = document.documentElement.lang === 'ar' ? 'ar' : 'fr';
+  const ar = () => lang === 'ar';
+  const key = t => t.replace(/[\s\u00a0]+/g,' ').trim();
+  const tr = t => ar() ? (AR[key(t)] || t) : t;
+  const orig = new Map(), ATTR = ['placeholder','aria-label'];
+  const translatePage = () => {
+    if (!orig.size) {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { const n = w.currentNode; if (AR[key(n.data)] && !n.parentElement.closest('script,style,#grid,#pick,#cart-list')) orig.set(n, n.data); }
+      document.querySelectorAll('[placeholder],[aria-label]').forEach(e => ATTR.forEach(a => { const v = e.getAttribute(a); if (v && AR[key(v)] && !e.closest('#grid,#pick,#cart-list')) orig.set({e,a}, v); }));
+    }
+    orig.forEach((v, n) => { if (n.e) n.e.setAttribute(n.a, tr(v)); else n.data = ar() && AR[key(v)] ? v.match(/^\s*/)[0] + AR[key(v)] + v.match(/\s*$/)[0] : v; });
+    const h = document.documentElement; h.lang = lang; h.dir = ar() ? 'rtl' : 'ltr';
+    const b = document.getElementById('lang'); b.textContent = ar() ? 'Français' : 'العربية'; b.lang = ar() ? 'fr' : 'ar';
+  };
+  const TIKTOK = ''; /* nom d'utilisateur TikTok, sans @ : affiche le bouton */
+  if (TIKTOK) { const a = document.getElementById('tiktok'); a.href = 'https://www.tiktok.com/@' + TIKTOK; a.hidden = false; }
+
   const items = [
     {c:'pains',a:'khobz',pr:2,sz:1,n:'Pain complet (الزرع)',ar:'خبز الزرع',d:'Le pain rond de tous les jours, au blé.',p:'Petite 2 DH · Grande 3 DH'},
     {c:'pains',a:'chiir',pr:2.5,sz:1,n:'Pain d\'orge (الشعير)',ar:'خبز الشعير',d:'Pain à l\'orge, rustique et parfumé.',p:'Petite 2,5 DH · Grande 4 DH'},
@@ -513,6 +653,9 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
     {c:'harcha',a:'harchaO',pr:3,n:'Harcha aux olives',ar:'حرشة زيتون',d:'La harcha avec des olives noires.',p:'3 DH'},
     {c:'harcha',a:'harchaF',pr:4,n:'Harcha au fromage',ar:'حرشة جبن',d:'La harcha garnie de fromage fondant.',p:'4 DH'}
   ];
+  const ARI = {"khobz": ["خبز الزرع", "الخبز المدور ديال كل نهار، بالزرع."], "chiir": ["خبز الشعير", "خبز بالشعير، بنين وريحتو زوينة."], "batbout": ["بطبوط الزرع", "خبيزة رطبة طايبة فالمقلة، مزيانة للتعمار."], "batboutS": ["بطبوط سبيسيال", "البطبوط ديال الدار ديالنا."], "msemen": ["مسمن", "مورق ومربع، سادة ولا بالعسل."], "mlawi": ["ملوي", "ملوي مورق، مقرمش من برا ورطب من لداخل."], "rziza": ["رزيزة", "خيوط ديال العجين ملوية، كتجي بنينة مع العسل والزبدة."], "baghrir": ["بغرير (10 حبات)", "بو ألف ثقبة، لأتاي وللفطور."], "harcha": ["حرشة عادية", "حرشة ديال السميدة، محمرة وكتذوب فالفم."], "harchaO": ["حرشة بالزيتون", "الحرشة بالزيتون الكحل."], "harchaF": ["حرشة بالجبن", "الحرشة معمرة بالجبن الذايب."]};
+  const nm = x => ar() ? ARI[x.a][0] : x.n, ds = x => ar() ? ARI[x.a][1] : x.d;
+  const px = x => ar() ? x.p.replace('Petite','صغيرة').replace('Grande','كبيرة').replace(' les 10',' لـ 10 حبات').replaceAll('DH','درهم') : x.p;
   const cats = [['tout','Tout'],['pains','Pains & batbout'],['feuilletes','Msemen, mlawi & crêpes'],['harcha','Harcha']];
 
   const tabs = document.getElementById('tabs'), grid = document.getElementById('grid');
@@ -521,10 +664,10 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   const draw = k => {
     grid.innerHTML = items.filter(x=>k==='tout'||x.c===k).map(x=>`
       <article class="card">
-        <div class="pic${PH.has(x.a)?' ph':''}">${PH.has(x.a)?`<img src="img/p/${x.a}.webp" alt="${x.n}" loading="lazy">`:`<svg viewBox="0 0 200 150" aria-hidden="true">${art[x.a]}</svg>`}</div>
-        <div class="txt"><h3>${x.n}</h3><p>${x.d}</p>
-          <div class="row"><span class="price">${x.p.replace(' · ','<br>')}</span><span class="tag ar" lang="ar">${x.ar}</span></div>
-          <div class="add">${x.sz?`<button type="button" data-add="${x.a}|petite">+ Petite</button><button type="button" data-add="${x.a}|grande">+ Grande</button>`:`<button type="button" data-add="${x.a}|">+ Ajouter</button>`}</div></div>
+        <div class="pic${PH.has(x.a)?' ph':''}">${PH.has(x.a)?`<img src="img/p/${x.a}.webp" alt="${nm(x)}" loading="lazy">`:`<svg viewBox="0 0 200 150" aria-hidden="true">${art[x.a]}</svg>`}</div>
+        <div class="txt"><h3>${nm(x)}</h3><p>${ds(x)}</p>
+          <div class="row"><span class="price">${px(x).replace(' · ','<br>')}</span><span class="tag ar" lang="ar">${x.ar}</span></div>
+          <div class="add">${x.sz?`<button type="button" data-add="${x.a}|petite">${tr('+ Petite')}</button><button type="button" data-add="${x.a}|grande">${tr('+ Grande')}</button>`:`<button type="button" data-add="${x.a}|">${tr('+ Ajouter')}</button>`}</div></div>
       </article>`).join('');
   };
   tabs?.addEventListener('click', e => {
@@ -532,7 +675,6 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
     tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b));
     draw(b.dataset.k);
   });
-  draw('tout');
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -543,12 +685,12 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   const GRANDE = {khobz:3, chiir:4, msemen:2.5, mlawi:3};
   const byA = Object.fromEntries(items.map(x=>[x.a,x]));
   const cart = new Map();
-  const fmt = n => (Math.round(n*100)/100).toString().replace('.',',') + ' DH';
+  const fmt = n => (Math.round(n*100)/100).toString().replace('.',',') + (ar() ? ' درهم' : ' DH');
   const priceOf = (a,sz) => sz==='grande' ? GRANDE[a] : byA[a].pr;
-  const label = (a,sz) => byA[a].n + (sz ? (sz==='grande' ? ' (grande)' : ' (petite)') : '');
+  const label = (a,sz) => nm(byA[a]) + (sz ? ` (${ar() ? tr(sz==='grande'?'Grande':'Petite') : sz})` : '');
   const pick = document.getElementById('pick');
-  const stepper = (k,lab) => `<div class="step" data-k="${k}">${lab?`<span class="sl">${lab}</span>`:''}<button type="button" class="m" aria-label="Moins">−</button><input type="number" inputmode="numeric" min="0" value="0" aria-label="Nombre de pièces"><button type="button" class="p" aria-label="Plus">+</button></div>`;
-  pick.innerHTML = [...items.filter(x=>x.sz),...items.filter(x=>!x.sz)].map(x=>`<div class="prow" data-a="${x.a}"><div class="pi">${PH.has(x.a)?`<img src="img/t/${x.a}.webp" alt="" width="88" height="88" loading="lazy">`:`<svg viewBox="30 30 140 110" aria-hidden="true">${art[x.a]}</svg>`}</div><div class="pn"><b>${x.n}</b><small>${x.p}</small></div><div class="qtys">${x.sz?stepper(x.a+'|petite','Petite')+stepper(x.a+'|grande','Grande'):stepper(x.a+'|','')}</div></div>`).join('');
+  const stepper = (k,lab) => `<div class="step" data-k="${k}">${lab?`<span class="sl">${lab}</span>`:''}<button type="button" class="m" aria-label="${tr('Moins')}">−</button><input type="number" inputmode="numeric" min="0" value="0" aria-label="${tr('Nombre de pièces')}"><button type="button" class="p" aria-label="${tr('Plus')}">+</button></div>`;
+  const drawPick = () => pick.innerHTML = [...items.filter(x=>x.sz),...items.filter(x=>!x.sz)].map(x=>`<div class="prow" data-a="${x.a}"><div class="pi">${PH.has(x.a)?`<img src="img/t/${x.a}.webp" alt="" width="88" height="88" loading="lazy">`:`<svg viewBox="30 30 140 110" aria-hidden="true">${art[x.a]}</svg>`}</div><div class="pn"><b>${nm(x)}</b><small>${px(x)}</small></div><div class="qtys">${x.sz?stepper(x.a+'|petite',tr('Petite'))+stepper(x.a+'|grande',tr('Grande')):stepper(x.a+'|','')}</div></div>`).join('');
   const totals = () => { let n=0,t=0,unk=0; cart.forEach((q,k)=>{const [a,sz]=k.split('|');n+=q;const p=priceOf(a,sz);if(p==null)unk+=q;else t+=p*q;}); return {n,t,unk}; };
   const cartEl=document.getElementById('cart'), panel=document.getElementById('cart-panel'), pill=document.getElementById('cart-pill');
   const render = (bump) => {
@@ -556,12 +698,12 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
     pick.querySelectorAll('.prow').forEach(r=>r.classList.toggle('on',[...cart.keys()].some(k=>k.startsWith(r.dataset.a+'|'))));
     const {n,t,unk}=totals();
     const note = unk ? `<small>+ ${unk} grande${unk>1?'s':''} taille${unk>1?'s':''} : prix à confirmer</small>` : '';
-    document.getElementById('ftotal').innerHTML = n ? `<span>Total (${n} pièce${n>1?'s':''})${note}</span><b>${fmt(t)}</b>` : '';
+    document.getElementById('ftotal').innerHTML = n ? `<span>${ar() ? `المجموع (${n} ${n>1&&n<11?'حبات':'حبة'})` : `Total (${n} pièce${n>1?'s':''})`}${note}</span><b>${fmt(t)}</b>` : '';
     cartEl.hidden = !n; if(!n){panel.hidden=true;pill.setAttribute('aria-expanded','false');}
     document.getElementById('cart-count').textContent=n;
     document.getElementById('cart-tot').textContent=fmt(t)+(unk?' +':'');
-    document.getElementById('cart-list').innerHTML=[...cart].map(([k,q])=>{const [a,sz]=k.split('|');const p=priceOf(a,sz);return `<li><span>${q} × ${label(a,sz)}<br><em>${p==null?'prix à confirmer':fmt(p*q)}</em></span><span class="step" data-k="${k}"><button type="button" class="m" aria-label="Moins">−</button><button type="button" class="p" aria-label="Plus">+</button></span></li>`}).join('');
-    document.getElementById('cart-sum').innerHTML=`<span>Total${note}</span><b>${fmt(t)}</b>`;
+    document.getElementById('cart-list').innerHTML=[...cart].map(([k,q])=>{const [a,sz]=k.split('|');const p=priceOf(a,sz);return `<li><span>${q} × ${label(a,sz)}<br><em>${p==null?'prix à confirmer':fmt(p*q)}</em></span><span class="step" data-k="${k}"><button type="button" class="m" aria-label="${tr('Moins')}">−</button><button type="button" class="p" aria-label="${tr('Plus')}">+</button></span></li>`}).join('');
+    document.getElementById('cart-sum').innerHTML=`<span>${tr('Total')}${note}</span><b>${fmt(t)}</b>`;
     if(bump){cartEl.classList.remove('bump');void cartEl.offsetWidth;cartEl.classList.add('bump');}
   };
   const setQ = (k,q,b) => { q=Math.max(0,Math.min(999,Math.floor(+q||0))); if(q) cart.set(k,q); else cart.delete(k); render(b); };
@@ -580,31 +722,39 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
     e.preventDefault();
     const v = id => document.getElementById(id).value.trim();
     if (!v('f-name') || !v('f-to') || !v('f-date') || !v('f-time')) {
-      done.textContent = 'Merci de remplir votre nom, le numéro WhatsApp, la date et l\'heure.';
+      done.textContent = tr('Merci de remplir votre nom, le numéro WhatsApp, la date et l\'heure.');
       done.classList.add('on'); return;
     }
     if (new Date(v('f-date')+'T12:00').getDay() === 5) {
-      done.textContent = 'Nous sommes fermés le vendredi. Merci de choisir un autre jour.';
+      done.textContent = tr('Nous sommes fermés le vendredi. Merci de choisir un autre jour.');
       done.classList.add('on'); return;
     }
     if (!cart.size && !v('f-msg')) {
-      done.textContent = 'Choisissez au moins un produit, ou écrivez votre commande personnalisée.';
+      done.textContent = tr('Choisissez au moins un produit, ou écrivez votre commande personnalisée.');
       done.classList.add('on'); return;
     }
     const [y,m,d] = v('f-date').split('-');
     const lines = [...cart].map(([k,q])=>{const [a,sz]=k.split('|');const p=priceOf(a,sz);return `- ${q} × ${label(a,sz)}${p==null?'':' = '+fmt(p*q)}`;});
     const {t,unk}=totals();
-    let msg = `Nom : ${v('f-name')}\n`;
-    if (lines.length) msg += `Commande :\n${lines.join('\n')}\nTotal : ${fmt(t)}${unk?' (+ grandes tailles à confirmer)':''}\n`;
-    if (v('f-msg')) msg += `Commande personnalisée : ${v('f-msg')}\n`;
-    msg += `Date : ${d}/${m}/${y} à ${v('f-time')}`;
+    let msg = `${tr('Nom')} : ${v('f-name')}\n`;
+    if (lines.length) msg += `${tr('Commande')} :\n${lines.join('\n')}\n${tr('Total')} : ${fmt(t)}${unk?' (+ grandes tailles à confirmer)':''}\n`;
+    if (v('f-msg')) msg += `${tr('Commande personnalisée')} : ${v('f-msg')}\n`;
+    msg += `${tr('Date')} : ${d}/${m}/${y} ${tr('à')} ${v('f-time')}`;
     const url = `https://wa.me/${v('f-to')}?text=${encodeURIComponent(msg)}`;
     try { window.open(url, '_blank', 'noopener'); } catch (_) {}
     done.innerHTML = '';
-    const p = document.createElement('p'); p.textContent = 'Votre commande est prête. Si WhatsApp ne s\'ouvre pas, touchez ici\u00a0:';
-    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Envoyer sur WhatsApp →';
+    const p = document.createElement('p'); p.textContent = tr('Votre commande est prête. Si WhatsApp ne s\'ouvre pas, touchez ici\u00a0:');
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = tr('Envoyer sur WhatsApp →');
     done.append(p, a); done.classList.add('on');
   });
+
+  const applyLang = () => { translatePage(); draw('tout'); drawPick(); render(); done.classList.remove('on'); };
+  document.getElementById('lang').addEventListener('click', () => {
+    lang = ar() ? 'fr' : 'ar';
+    try { localStorage.setItem('lang', lang); } catch (_) {}
+    applyLang();
+  });
+  applyLang();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
