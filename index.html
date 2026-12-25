@@ -637,7 +637,7 @@ html[lang=ar] .card .tag{display:none}
     const h = document.documentElement; h.lang = lang; h.dir = ar() ? 'rtl' : 'ltr';
     const b = document.getElementById('lang'); b.textContent = ar() ? 'Français' : 'العربية'; b.lang = ar() ? 'fr' : 'ar';
   };
-  const TIKTOK = ''; /* nom d'utilisateur TikTok, sans @ : affiche le bouton */
+  const TIKTOK = 'sonbola.bakery'; /* nom d'utilisateur TikTok, sans @ : affiche le bouton */
   if (TIKTOK) { const a = document.getElementById('tiktok'); a.href = 'https://www.tiktok.com/@' + TIKTOK; a.hidden = false; }
 
   const items = [
