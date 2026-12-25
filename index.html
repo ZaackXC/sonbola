@@ -179,12 +179,15 @@ fieldset.pick{border:0;padding:0;margin:0;grid-column:1/-1}
 .pick legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}
 .pick legend small,.opt{color:var(--soft);font-weight:400;font-size:13.5px}
 #pick{display:grid;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
-.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.prow{display:grid;grid-template-columns:88px minmax(0,1fr);align-content:center;gap:8px 12px;padding:10px 12px;border-top:1px solid var(--line)}
 .prow:first-child{border-top:0}
 .prow.on{background:light-dark(#fff7df,#2a2516)}
-.pn{display:flex;flex-direction:column;line-height:1.25}
+.pi{width:88px;height:88px;grid-row:1/3;align-self:center;border-radius:14px;overflow:hidden;background:radial-gradient(circle,#ffe08a,#feb921)}
+.pi img,.pi svg{width:100%;height:100%;display:block;object-fit:cover}
+.pn{display:flex;flex-direction:column;line-height:1.25;align-self:end}
 .pn b{font-weight:500}.pn small{color:var(--soft);font-size:13px}
-.qtys{display:flex;gap:8px;flex-wrap:wrap}
+.qtys{display:flex;gap:6px 8px;flex-wrap:wrap;align-self:start}
+@media(max-width:359px){.prow{grid-template-columns:64px minmax(0,1fr);gap:8px}.pi{width:64px;height:64px}.prow .step input{width:26px}}
 .step{display:flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--bg)}
 .step .sl{font-size:12.5px;padding:0 6px 0 8px;color:var(--soft)}
 .step button{width:34px;height:34px;min-height:0;border-radius:50%;border:0;background:var(--deep);color:var(--wheat);font:600 18px Jost,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -545,7 +548,7 @@ footer small{flex-basis:100%;border-top:1px solid #ffffff14;padding-top:18px;fon
   const label = (a,sz) => byA[a].n + (sz ? (sz==='grande' ? ' (grande)' : ' (petite)') : '');
   const pick = document.getElementById('pick');
   const stepper = (k,lab) => `<div class="step" data-k="${k}">${lab?`<span class="sl">${lab}</span>`:''}<button type="button" class="m" aria-label="Moins">−</button><input type="number" inputmode="numeric" min="0" value="0" aria-label="Nombre de pièces"><button type="button" class="p" aria-label="Plus">+</button></div>`;
-  pick.innerHTML = [...items.filter(x=>x.sz),...items.filter(x=>!x.sz)].map(x=>`<div class="prow" data-a="${x.a}"><div class="pn"><b>${x.n}</b><small>${x.p}</small></div><div class="qtys">${x.sz?stepper(x.a+'|petite','Petite')+stepper(x.a+'|grande','Grande'):stepper(x.a+'|','')}</div></div>`).join('');
+  pick.innerHTML = [...items.filter(x=>x.sz),...items.filter(x=>!x.sz)].map(x=>`<div class="prow" data-a="${x.a}"><div class="pi">${PH.has(x.a)?`<img src="img/t/${x.a}.webp" alt="" width="88" height="88" loading="lazy">`:`<svg viewBox="30 30 140 110" aria-hidden="true">${art[x.a]}</svg>`}</div><div class="pn"><b>${x.n}</b><small>${x.p}</small></div><div class="qtys">${x.sz?stepper(x.a+'|petite','Petite')+stepper(x.a+'|grande','Grande'):stepper(x.a+'|','')}</div></div>`).join('');
   const totals = () => { let n=0,t=0,unk=0; cart.forEach((q,k)=>{const [a,sz]=k.split('|');n+=q;const p=priceOf(a,sz);if(p==null)unk+=q;else t+=p*q;}); return {n,t,unk}; };
   const cartEl=document.getElementById('cart'), panel=document.getElementById('cart-panel'), pill=document.getElementById('cart-pill');
   const render = (bump) => {
