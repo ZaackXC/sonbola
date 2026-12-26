@@ -660,7 +660,7 @@ html[lang=ar] .card .tag{display:none}
 
   const tabs = document.getElementById('tabs'), grid = document.getElementById('grid');
   if(tabs) tabs.innerHTML = cats.map(([k,l],i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}">${l}</button>`).join('');
-  const PH = new Set(['khobz','chiir','batbout','batboutS','msemen','mlawi','harcha','rziza','harchaO','baghrir']);
+  const PH = new Set(['khobz','chiir','batbout','batboutS','msemen','mlawi','harcha','rziza','harchaO','harchaF','baghrir']);
   const draw = k => {
     grid.innerHTML = items.filter(x=>k==='tout'||x.c===k).map(x=>`
       <article class="card">
